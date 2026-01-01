@@ -14,10 +14,12 @@ export class Task2Component implements OnInit {
   tasks: Task[] = [];
   taskTitle: string = '';
 
-  constructor() {}
+  constructor() { }
 
-  ngOnInit(): void {}
+  ngOnInit(): void { }
 
+
+  // Add new task
   addTask(): void {
     if (!this.taskTitle.trim()) {
       return;
@@ -32,14 +34,40 @@ export class Task2Component implements OnInit {
     this.taskTitle = '';
   }
 
+  // Toggle task complete
   toggleTask(task: Task): void {
     task.completed = !task.completed;
   }
 
+  // Delete task
+  deleteTask(task: Task): void {
+    this.tasks = this.tasks.filter(t => t.id !== task.id);
+  }
+
+  // Enable edit mode
+  editTask(task: Task): void {
+    task.isEditing = true;
+  }
+
+  // Cancel edit
+  cancelEdit(task: Task): void {
+    task.isEditing = false;
+  }
+
+
+  // Save edited task
+  saveTask(task: Task, input: HTMLInputElement): void {
+    if (!input.value.trim()) return;
+    task.title = input.value;
+    task.isEditing = false;
+  }
+
+  // Get completed count
   getCompletedCount(): number {
     return this.tasks.filter(task => task.completed).length;
   }
 
+  // Track by ID (performance)
   trackById(index: number, task: Task): number {
     return task.id;
   }
@@ -52,4 +80,5 @@ interface Task {
   id: number;
   title: string;
   completed: boolean;
+  isEditing?: boolean; // for edit mode
 }
