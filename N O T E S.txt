@@ -3,6 +3,7 @@ ng g c task --standalone
 
 ng generate component task-2
 
+ng generate component task-2\child-task-2
 
 ---------------------------------------------
 
