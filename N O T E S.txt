@@ -1,0 +1,20 @@
+ng g c task --standalone
+
+
+ng generate component task-2
+
+
+---------------------------------------------
+
+
+git init
+
+git remote add origin https://github.com/saumyadipdas/angular19-task-app.git
+
+
+Verify:
+git remote -v
+
+Step 10: Push to GitHub 🚀
+git branch -M main
+git push -u origin main
