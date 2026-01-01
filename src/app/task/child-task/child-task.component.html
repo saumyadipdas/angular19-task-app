@@ -1,0 +1,24 @@
+<div style="border: 1px solid #ccc; padding: 10px; margin: 10px 0;">
+    <h4>Child Task Component</h4>
+  
+    <!-- Editable task title -->
+    <input
+      type="text"
+      [value]="task().title"
+      (input)="updateTitle($any($event.target).value)"
+    />
+  
+    <!-- Checkbox to toggle completed status -->
+    <label>
+      <input
+        type="checkbox"
+        [checked]="task().completed"
+        (change)="toggleCompleted()"
+      />
+      Completed
+    </label>
+  
+    <!-- Button to notify parent to delete this task -->
+    <button (click)="deleteTask.emit(task().id)">Delete</button>
+  </div>
+  

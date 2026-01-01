@@ -3,46 +3,54 @@
 
 
 <!-- Add new task -->
-<input
-  type="text"
-  placeholder="Enter task"
-  [value]="taskTitle()"
-  (input)="taskTitle.set($any($event.target).value)"
-/>
+<input type="text" placeholder="Enter task" 
+  [value]="taskTitle()" 
+  (input)="taskTitle.set($any($event.target).value)" />
 <button (click)="addTask()">Add Task</button>
 
 <p>Total Tasks: {{ tasks().length }}</p>
 <p>Completed: {{ completedCount() }}</p>
 
-@if (tasks().length === 0) {
-  <p>No tasks yet 🚀</p>
-} @else {
-  <ul>
-    @for (task of tasks(); track task.id) {
-      <li>
-        <!-- Display mode -->
-        <span *ngIf="!task.isEditing">
-          <input
-            type="checkbox"
-            [checked]="task.completed"
-            (change)="toggleTask(task.id)"
-          />
-          <span
-            [style.text-decoration]="task.completed ? 'line-through' : 'none'"
-          >
-            {{ task.title }}
-          </span>
-          <button (click)="editTask(task.id)">Edit</button>
-          <button (click)="deleteTask(task.id)">Delete</button>
-        </span>
 
-        <!-- Edit mode -->
-        <span *ngIf="task.isEditing">
-          <input #editInput type="text" [value]="task.title" />
-          <button (click)="saveTask(task.id, editInput.value)">Save</button>
-          <button (click)="cancelEdit(task.id)">Cancel</button>
-        </span>
-      </li>
-    }
-  </ul>
-}
+
+<!----- ********************************************************************** ----->
+<!----- ****** Below code is needed when child component is not present ****** ----->
+<!-- @if (tasks().length === 0) {
+<p>No tasks yet 🚀</p>
+} @else {
+<ul>
+  @for (task of tasks(); track task.id) {
+  <li>
+    <!-- Display mode --
+    <span *ngIf="!task.isEditing">
+      <input type="checkbox" [checked]="task.completed" (change)="toggleTask(task.id)" />
+      <span [style.text-decoration]="task.completed ? 'line-through' : 'none'">
+        {{ task.title }}
+      </span>
+      <button (click)="editTask(task.id)">Edit</button>
+      <button (click)="deleteTask(task.id)">Delete</button>
+    </span>
+
+    <!-- Edit mode --
+    <span *ngIf="task.isEditing">
+      <input #editInput type="text" [value]="task.title" />
+      <button (click)="saveTask(task.id, editInput.value)">Save</button>
+      <button (click)="cancelEdit(task.id)">Cancel</button>
+    </span>
+  </li>
+  }
+</ul>
+} -->
+<!----- ********************************************************************** ----->
+
+
+<!-- Display the list of tasks using the child component -->
+<ul>
+  <li *ngFor="let t of tasks(); trackBy: trackById">
+    <!-- Pass each task signal to the child -->
+    <app-child-task
+      [task]="t"
+      (deleteTask)="deleteTask($event)">
+    </app-child-task>
+  </li>
+</ul>
