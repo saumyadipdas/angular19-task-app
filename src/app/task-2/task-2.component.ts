@@ -67,6 +67,7 @@ export class Task2Component implements OnInit {
     return this.tasks.filter(task => task.completed).length;
   }
 
+
   // Track by ID (performance)
   trackById(index: number, task: Task): number {
     return task.id;
